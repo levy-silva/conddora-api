@@ -1,9 +1,10 @@
 import express, { Application } from 'express';
 
+import condominiumsRouter from './condominiums.routes';
 import usersRouter from './users.routes';
 
 export const router = (app: Application) => {
-  app.route('/').get((req, res) =>
+  app.route('/').get((_req, res) =>
     res.status(200).json({
       message: 'Server running',
     }),
@@ -11,5 +12,5 @@ export const router = (app: Application) => {
 
   app.use(express.json());
 
-  app.use('/api', usersRouter);
+  app.use('/api', usersRouter, condominiumsRouter);
 };
