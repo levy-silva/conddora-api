@@ -181,7 +181,7 @@ export const groupsTable = pgTable('groups', {
 export const classesTable = pgTable('classes', {
   ...id,
   code: varchar('code', { length: 20 }).notNull().unique(),
-  name: varchar('name', { length: 100 }),
+  name: varchar('name', { length: 100 }).notNull().unique(),
 
   groupId: uuid('group_id')
     .notNull()
