@@ -173,7 +173,7 @@ export const employeesTable = pgTable(
 //GROUPS TABLE
 export const groupsTable = pgTable('groups', {
   ...id,
-  name: varchar('name').notNull().unique(),
+  name: varchar('name', { length: 100 }).notNull().unique(),
   ...timestamptz,
 });
 
