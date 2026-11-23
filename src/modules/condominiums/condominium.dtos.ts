@@ -1,3 +1,4 @@
+import { capitalizeWord } from '../../@shared/functions';
 import { cnpj, UF } from 'cpf-cnpj-validator';
 import z from 'zod';
 
@@ -30,13 +31,6 @@ const states: UF[] = [
   'SE',
   'TO',
 ];
-
-const capitalizeWord = (value: string) =>
-  value
-    .toLowerCase()
-    .split(/\s+/)
-    .map((w) => `${w.at(0)?.toUpperCase()}${w.slice(1)}`)
-    .join(' ');
 
 export const createCondominiumDTO = z.object({
   tradeName: z.string().min(3).max(255).transform(capitalizeWord).optional(),
