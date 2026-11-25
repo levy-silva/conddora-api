@@ -200,9 +200,10 @@ export const suppliersPersonType = pgEnum('suppliers_person_type', [
 
 export const suppliersTable = pgTable('suppliers', {
   ...id,
-  name: varchar('name', { length: 255 }).notNull(),
+  tradeName: varchar('trade_name', { length: 255 }),
+  legalName: varchar('legal_name', { length: 255 }).notNull(),
   email: varchar('email', { length: 255 }),
-  tax_id: varchar('tax_id', { length: 14 }).notNull().unique(),
+  taxId: varchar('tax_id', { length: 14 }).notNull().unique(),
   personType: suppliersPersonType('person_type').notNull(),
   ...timestamptz,
 });
