@@ -1,6 +1,7 @@
 import express, { Application } from 'express';
 
 import condominiumsRouter from './condominiums.routes';
+import suppliersRouter from './suppliers.routes';
 import classesRouter from './classes.routes';
 import groupsRouter from './groups.routes';
 import usersRouter from './users.routes';
@@ -14,5 +15,12 @@ export const router = (app: Application) => {
 
   app.use(express.json());
 
-  app.use('/api', usersRouter, condominiumsRouter, groupsRouter, classesRouter);
+  app.use(
+    '/api',
+    usersRouter,
+    condominiumsRouter,
+    groupsRouter,
+    classesRouter,
+    suppliersRouter,
+  );
 };
