@@ -1,6 +1,7 @@
 import express, { Application } from 'express';
 
 import condominiumsRouter from './condominiums.routes';
+import positionsRouter from './positions.routes';
 import suppliersRouter from './suppliers.routes';
 import classesRouter from './classes.routes';
 import groupsRouter from './groups.routes';
@@ -22,5 +23,6 @@ export const router = (app: Application) => {
     groupsRouter,
     classesRouter,
     suppliersRouter,
+    positionsRouter,
   );
 };
