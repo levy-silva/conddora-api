@@ -135,10 +135,6 @@ export const employeesTable = pgTable(
     admissionDate: date('admission_date').notNull(),
     terminationDate: date('termination_date'),
 
-    userId: uuid('user_id').references(() => usersTable.id, {
-      onDelete: 'set null',
-    }),
-
     condominiumId: uuid('condominium_id')
       .notNull()
       .references(() => condominiumsTable.id, {
@@ -158,11 +154,6 @@ export const employeesTable = pgTable(
     unique('employees_condominium_cpf_unique').on(
       table.condominiumId,
       table.cpf,
-    ),
-
-    unique('employees_condominium_user_unique').on(
-      table.condominiumId,
-      table.userId,
     ),
 
     index('employees_condominium_id_idx').on(table.condominiumId),
