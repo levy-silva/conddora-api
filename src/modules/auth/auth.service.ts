@@ -1,7 +1,7 @@
 import { UnauthorizedException } from '../../exceptions/unauthorized.exception';
 import { UserService } from '../users/users.service';
 import { LoginDTO } from './auth.dtos';
-import jwt from 'jsonwebtoken';
+import jwt, { SignOptions } from 'jsonwebtoken';
 import argon2 from 'argon2';
 
 export class AuthService {
@@ -29,7 +29,7 @@ export class AuthService {
     };
 
     const accessToken = jwt.sign(payload, process.env.JWT_SECRET!, {
-      expiresIn: '30m',
+      expiresIn: process.env.JWT_EXPIRES_IN! as SignOptions['expiresIn'],
     });
 
     return accessToken;
