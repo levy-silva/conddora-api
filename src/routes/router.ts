@@ -6,6 +6,7 @@ import suppliersRouter from './suppliers.routes';
 import classesRouter from './classes.routes';
 import groupsRouter from './groups.routes';
 import usersRouter from './users.routes';
+import authRouter from './auth.routes';
 
 export const router = (app: Application) => {
   app.route('/').get((_req, res) =>
@@ -18,6 +19,7 @@ export const router = (app: Application) => {
 
   app.use(
     '/api',
+    authRouter,
     usersRouter,
     condominiumsRouter,
     groupsRouter,
