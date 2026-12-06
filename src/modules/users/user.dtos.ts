@@ -1,4 +1,5 @@
 import z from 'zod';
+import { capitalizeWord } from '../../@shared/uitls';
 
 export const createUserDTO = z.object({
   name: z
@@ -6,13 +7,11 @@ export const createUserDTO = z.object({
     .trim()
     .min(3)
     .max(255)
-    .transform((value) =>
-      value
-        .toLowerCase()
-        .split(/\s+/)
-        .map((w) => `${w.at(0)?.toUpperCase()}${w.slice(1)}`)
-        .join(' '),
-    ),
+    .regex(
+      /^[\p{L}]+(?:\s+[\p{L}]+)*$/u,
+      'Name must contain only letters and spaces',
+    )
+    .transform(capitalizeWord),
 
   email: z.email().trim().toLowerCase(),
 
