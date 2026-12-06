@@ -1,4 +1,4 @@
-import { capitalizeWord } from '../../@shared/uitls';
+import { capitalizeWord } from '../../@shared/utils';
 import { cnpj, UF } from 'cpf-cnpj-validator';
 import z from 'zod';
 

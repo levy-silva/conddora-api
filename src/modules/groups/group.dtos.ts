@@ -1,4 +1,4 @@
-import { capitalizeWord } from '../../@shared/uitls';
+import { capitalizeWord } from '../../@shared/utils';
 import z from 'zod';
 
 export const createGroupDTO = z.object({

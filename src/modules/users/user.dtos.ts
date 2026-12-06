@@ -1,5 +1,5 @@
 import z from 'zod';
-import { capitalizeWord } from '../../@shared/uitls';
+import { capitalizeWord } from '../../@shared/utils';
 
 export const createUserDTO = z.object({
   name: z
