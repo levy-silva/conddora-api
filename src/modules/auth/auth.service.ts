@@ -1,7 +1,7 @@
 import { UnauthorizedException } from '../../exceptions/unauthorized.exception';
 import { UserService } from '../users/users.service';
-import { LoginDTO } from './auth.dtos';
 import jwt, { SignOptions } from 'jsonwebtoken';
+import { LoginDTO } from './auth.dtos';
 import argon2 from 'argon2';
 
 export class AuthService {
