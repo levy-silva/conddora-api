@@ -1,5 +1,7 @@
 import express, { Application } from 'express';
 
+import { authenticate } from '../middlewares/authenticate';
+
 import condominiumsRouter from './condominiums.routes';
 import positionsRouter from './positions.routes';
 import suppliersRouter from './suppliers.routes';
@@ -20,6 +22,7 @@ export const router = (app: Application) => {
   app.use(
     '/api',
     authRouter,
+    authenticate,
     usersRouter,
     condominiumsRouter,
     groupsRouter,
